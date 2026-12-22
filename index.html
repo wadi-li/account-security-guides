@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Безопасность аккаунтов без SMS — Microsoft, Google, Ubuntu</title>
+<meta name="description" content="Пошаговые памятки по защите аккаунтов Microsoft, Google и Ubuntu: двухэтапная проверка без SMS, Microsoft Authenticator, коды восстановления и passkey на YubiKey.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6l20 7v15c0 13-8.5 22-20 28C20.5 50 12 41 12 28V13z' fill='none' stroke='%231f6b67' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('asg-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-pass" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="22" width="52" height="20" rx="5"/></g><g fill="currentColor"><circle cx="17" cy="32" r="2.8"/><circle cx="27" cy="32" r="2.8"/><circle cx="37" cy="32" r="2.8"/><circle cx="47" cy="32" r="2.8"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="19" y="6" width="26" height="52" rx="5"/><path d="M28 51h8"/><path d="M32 17l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M28.5 26.5l2.5 2.5 4.5-5"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="20" width="40" height="24" rx="6"/><circle cx="14" cy="32" r="3.5"/><circle cx="32" cy="32" r="6"/><path d="M29 32h6"/><rect x="46" y="25" width="12" height="14" rx="1.5"/><path d="M50 29v6M54 29v6"/></g></symbol>
+  <symbol id="i-paper" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h24l12 12v40H14z"/><path d="M38 6v12h12"/><path d="M21 28h8M33 28h10M21 36h8M33 36h10M21 44h8M33 44h10"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="48" height="36" rx="4"/><path d="M8 18l24 17 24-17"/></g></symbol>
+  <symbol id="i-thief" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 22a12 12 0 0 1 24 0v3a12 12 0 0 1-24 0z"/><path d="M19 20h26v6H19z" fill="currentColor"/><path d="M12 58c2-12 10-18 20-18s18 6 20 18"/><path d="M26 40l6 7 6-7"/></g></symbol>
+  <symbol id="i-laptop" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="40" height="28" rx="3"/><path d="M5 48h54l-5-8H10z"/><rect x="18" y="22" width="28" height="8" rx="2"/></g><g fill="currentColor"><circle cx="24" cy="26" r="1.6"/><circle cx="30" cy="26" r="1.6"/><circle cx="36" cy="26" r="1.6"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="28" width="36" height="28" rx="5"/><path d="M21 28v-7a11 11 0 0 1 22 0v7"/><circle cx="32" cy="40" r="3"/><path d="M32 43v5"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l20 7v15c0 13-8.5 22-20 28C20.5 50 12 41 12 28V13z"/></g></symbol>
+  <symbol id="i-shield-key" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l20 7v15c0 13-8.5 22-20 28C20.5 50 12 41 12 28V13z"/><circle cx="32" cy="27" r="5"/><path d="M32 32v10"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"/><path d="M21 33l7 7 15-16"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"/><path d="M23 23l18 18M41 23L23 41"/></g></symbol>
+  <symbol id="i-q" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"/><path d="M25 25a7 7 0 1 1 10 6.3c-2 1-3 2.4-3 4.7v1"/><path d="M32 45h.01" stroke-width="4"/></g></symbol>
+  <symbol id="i-safe" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="48" height="44" rx="4"/><rect x="14" y="14" width="36" height="32" rx="2"/><circle cx="32" cy="30" r="7"/><path d="M32 23v3M32 34v3M25 30h3M36 30h3"/><path d="M14 52v4M50 52v4"/></g></symbol>
+  <symbol id="i-keyring" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="10"/><rect x="22" y="30" width="30" height="18" rx="5" transform="rotate(30 37 39)"/><circle cx="28" cy="31" r="2.6"/><path d="M14 27l-4 14 6 4 4-8M16 45l3 1"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30L32 10l24 20"/><path d="M14 26v30h36V26"/><rect x="27" y="40" width="10" height="16"/></g></symbol>
+  <symbol id="i-sms-off" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h44v30H30l-10 9v-9H10z"/><path d="M20 24h24M20 31h14"/><path d="M8 56L56 8"/></g></symbol>
+  <symbol id="i-call" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h7l4 11-5 4c3 6 7 10 13 13l4-5 11 4v7c0 3-2 5-5 5C29 49 15 35 15 15c0-3 2-5 5-5z"/></g></symbol>
+  <symbol id="i-switch" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22h38l-8-8M54 42H16l8 8"/></g></symbol>
+  <symbol id="i-signal" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52V44M24 52V36M36 52V26M48 52V14"/></g></symbol>
+  <symbol id="i-operator" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="24" r="11"/><path d="M14 56c2-10 9-15 18-15s16 5 18 15"/><path d="M19 26v-3a13 13 0 0 1 26 0v3"/><rect x="16" y="24" width="5" height="9" rx="2"/><rect x="43" y="24" width="5" height="9" rx="2"/><path d="M45 33c0 4-4 6-9 6"/></g></symbol>
+  <symbol id="i-recover" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 22a20 20 0 1 0 2 16"/><path d="M52 10v12H40"/><path d="M32 22v11l7 5"/></g></symbol>
+  <symbol id="i-term" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="52" height="44" rx="4"/><path d="M6 20h52"/><path d="M16 32l6 5-6 5M28 43h12"/></g></symbol>
+  <symbol id="i-dl" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v32M20 28l12 12 12-12"/><path d="M10 42v10h44V42"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"/><path d="M32 29v15"/><path d="M32 20h.01" stroke-width="4.5"/></g></symbol>
+  <symbol id="i-warn" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8l26 46H6z"/><path d="M32 25v14"/><path d="M32 46h.01" stroke-width="4.5"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-shield-key"/></svg>Безопасность аккаунтов</a>
+  <button class="theme menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><svg><use href="#i-menu"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Разделы">
+   <a href="#how">Как это работает</a>
+   <a href="#levels">Уровни</a>
+   <a href="#reserve">Резерв</a>
+   <a href="#guides">Инструкции</a>
+   <a href="#sms">Нет SMS</a>
+   <a href="#download">Скачать</a>
+   <a href="#donate">Поддержать</a>
+  </nav>
+  <button class="theme" id="themeBtn" aria-label="Переключить тему"><svg><use href="#i-moon"/></svg></button>
+ </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="kicker">Microsoft · Google · Ubuntu</span>
+   <h1>Даже если пароль узнали — аккаунт останется вашим</h1>
+   <p class="lead">Простые пошаговые памятки: как включить вход в два шага без SMS, настроить приложение-аутентификатор, сохранить коды восстановления и подключить аппаратный ключ YubiKey.</p>
+   <div class="badges">
+    <span class="badge">Microsoft <b>v1.1</b></span>
+    <span class="badge">Google <b>v1.2</b></span>
+    <span class="badge">Ubuntu <b>v1.0</b></span>
+    <span class="badge">Обновлено <b>21.12.2026</b></span>
+   </div>
+   <div class="cta">
+    <a class="btn primary" href="#guides">Начать по шагам</a>
+    <a class="btn" href="#download"><svg width="18" height="18" aria-hidden="true"><use href="#i-dl"/></svg>Скачать PDF</a>
+   </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+   <svg viewBox="0 0 480 400" role="img">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 6" opacity=".45">
+     <path d="M240 200L105 95"/><path d="M240 200L375 95"/><path d="M240 200L105 310"/><path d="M240 200L375 310"/>
+    </g>
+    <circle cx="240" cy="200" r="78" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+    <use href="#i-shield-key" x="188" y="148" width="104" height="104" style="color:var(--accent)"/>
+    <g>
+     <circle cx="105" cy="95" r="52" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+     <use href="#i-pass" x="73" y="63" width="64" height="64"/>
+     <circle cx="375" cy="95" r="52" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+     <use href="#i-phone" x="343" y="63" width="64" height="64"/>
+     <circle cx="105" cy="310" r="52" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+     <use href="#i-key" x="73" y="278" width="64" height="64"/>
+     <circle cx="375" cy="310" r="52" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+     <use href="#i-paper" x="343" y="278" width="64" height="64"/>
+    </g>
+    <g font-family="system-ui,sans-serif" font-size="18" font-weight="600" fill="currentColor" text-anchor="middle">
+     <text x="105" y="30">Пароль</text>
+     <text x="375" y="30">Аутентификатор</text>
+     <text x="105" y="386">Ключ YubiKey</text>
+     <text x="375" y="386">Коды на бумаге</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+ <div class="wrap">
+  <span class="kicker">Как это работает</span>
+  <h2>Пароль — только половина замка</h2>
+  <p class="lead">При двухэтапной проверке одного пароля мало. Каждый вход нужно подтвердить тем, что есть только у вас: телефоном с приложением или ключом.</p>
+  <div class="strip">
+   <div class="panel bad">
+    <span class="num">1</span>
+    <svg class="pic" viewBox="0 0 200 110" aria-hidden="true"><use href="#i-thief" x="22" y="18" width="76" height="76"/><use href="#i-pass" x="104" y="26" width="76" height="60" style="color:var(--bad)"/></svg>
+    <h3>Пароль утёк</h3>
+    <p>Через фишинговое письмо, взлом другого сайта или подсмотрели.</p>
+   </div>
+   <div class="panel bad">
+    <span class="num">2</span>
+    <svg class="pic" viewBox="0 0 200 110" aria-hidden="true"><use href="#i-laptop" x="62" y="14" width="80" height="80"/></svg>
+    <h3>Злоумышленник вводит пароль</h3>
+    <p>С любого компьютера в мире — логин и пароль совпадают.</p>
+   </div>
+   <div class="panel">
+    <span class="num">3</span>
+    <svg class="pic" viewBox="0 0 200 110" aria-hidden="true"><use href="#i-phone" x="24" y="18" width="72" height="72"/><use href="#i-key" x="104" y="20" width="72" height="72"/><use href="#i-q" x="84" y="2" width="32" height="32" style="color:var(--accent)"/></svg>
+    <h3>Аккаунт просит второй шаг</h3>
+    <p>Подтвердить вход в Authenticator на вашем телефоне или коснуться вашего ключа.</p>
+   </div>
+   <div class="panel good">
+    <span class="num">4</span>
+    <svg class="pic" viewBox="0 0 200 110" aria-hidden="true"><use href="#i-lock" x="60" y="14" width="80" height="80"/><use href="#i-check" x="124" y="8" width="38" height="38" style="color:var(--ok)"/></svg>
+    <h3>Вход не состоялся</h3>
+    <p>Телефона и ключа у него нет. Аккаунт в безопасности, а вы меняете пароль.</p>
+   </div>
+  </div>
+  <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><p><b>Почему не SMS.</b> SMS можно перехватить при подмене SIM-карты, а иногда они просто не доходят: оператор блокирует рассылки. Приложение-аутентификатор и ключ работают без сотовой связи.</p></div>
+ </div>
+</section>
+
+<!-- LEVELS -->
+<section id="levels">
+ <div class="wrap">
+  <span class="kicker">Три уровня защиты</span>
+  <h2>Выберите свой уровень</h2>
+  <p class="lead">Каждая инструкция разделена на три уровня. Можно начать с минимального и дойти до аппаратного постепенно — каждый следующий добавляется к предыдущему.</p>
+  <div class="levels">
+   <div class="level">
+    <div class="meter" aria-label="Уровень 1 из 3"><i class="f"></i><i></i><i></i></div>
+    <h3>Минимальный</h3>
+    <p class="muted small">15 минут. Бесплатно.</p>
+    <ul>
+     <li><svg aria-hidden="true"><use href="#i-mail"/></svg>Регистрация по почте, не по телефону</li>
+     <li><svg aria-hidden="true"><use href="#i-pass"/></svg>Уникальный длинный пароль</li>
+     <li><svg aria-hidden="true"><use href="#i-paper"/></svg>Мастер-пароль записан на бумаге</li>
+    </ul>
+    <p class="who">Для тех, кто только создаёт аккаунт.</p>
+   </div>
+   <div class="level rec">
+    <div class="meter" aria-label="Уровень 2 из 3"><i class="f"></i><i class="f"></i><i></i></div>
+    <h3>Необходимый / комфортный <span class="tag">рекомендуем</span></h3>
+    <p class="muted small">30 минут. Бесплатно, нужен смартфон.</p>
+    <ul>
+     <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Microsoft Authenticator</li>
+     <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Двухэтапная проверка включена</li>
+     <li><svg aria-hidden="true"><use href="#i-paper"/></svg>Коды восстановления на бумаге</li>
+    </ul>
+    <p class="who">Защищает от кражи пароля. Подходит всем.</p>
+   </div>
+   <div class="level">
+    <div class="meter" aria-label="Уровень 3 из 3"><i class="f"></i><i class="f"></i><i class="f"></i></div>
+    <h3>Аппаратный</h3>
+    <p class="muted small">Два ключа YubiKey Security Key NFC, прошивка 5.7+.</p>
+    <ul>
+     <li><svg aria-hidden="true"><use href="#i-key"/></svg>Основной ключ — всегда с собой</li>
+     <li><svg aria-hidden="true"><use href="#i-safe"/></svg>Запасной ключ — дома</li>
+     <li><svg aria-hidden="true"><use href="#i-shield-key"/></svg>Passkey: вход без пароля</li>
+    </ul>
+    <p class="who">Защищает даже от поддельных сайтов.</p>
+   </div>
+  </div>
+
+  <h3 style="margin-top:44px">От чего защищает каждый уровень</h3>
+  <div class="matrix-wrap">
+   <table class="matrix">
+    <thead><tr><th>Угроза</th><th>Минимальный</th><th>Комфортный</th><th>Аппаратный</th></tr></thead>
+    <tbody>
+     <tr><td>Пароль утёк с другого сайта</td><td><span class="dot y">защищает</span></td><td><span class="dot y">защищает</span></td><td><span class="dot y">защищает</span></td></tr>
+     <tr><td>Узнали пароль именно от этого аккаунта</td><td><span class="dot n">нет</span></td><td><span class="dot y">защищает</span></td><td><span class="dot y">защищает</span></td></tr>
+     <tr><td>Подмена SIM-карты, перехват SMS</td><td><span class="dot p">частично</span></td><td><span class="dot y">защищает</span></td><td><span class="dot y">защищает</span></td></tr>
+     <tr><td>Поддельный сайт входа (фишинг)</td><td><span class="dot n">нет</span></td><td><span class="dot p">частично</span></td><td><span class="dot y">защищает</span></td></tr>
+     <tr><td>Потеря или поломка телефона</td><td><span class="dot n">нет</span></td><td><span class="dot p">с кодами</span></td><td><span class="dot y">защищает</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="legend">Упрощённая оценка для ориентира. Для Ubuntu One аппаратный ключ этой модели не подходит: там используется только Authenticator, а YubiKey защищает вход в саму систему и sudo.</p>
+ </div>
+</section>
+
+<!-- RESERVE -->
+<section id="reserve">
+ <div class="wrap">
+  <div class="two">
+   <div>
+    <span class="kicker">Схема резерва</span>
+    <h2>Один способ потерян — входите другим</h2>
+    <p class="lead">Главная причина потери аккаунта — не взлом, а утрата единственного способа входа. Поэтому способов всегда несколько.</p>
+    <ol class="steps">
+     <li><b>Authenticator на телефоне</b><span>Ежедневный способ: нажать «Одобрить» и ввести число с экрана.</span></li>
+     <li><b>Основной ключ YubiKey</b><span>На связке ключей. Вставить в USB или приложить к телефону (NFC).</span></li>
+     <li><b>Запасной ключ YubiKey</b><span>Регистрируется в аккаунте отдельно. Хранится дома, не вместе с основным.</span></li>
+     <li><b>Коды восстановления на бумаге</b><span>На крайний случай. Лежат в сейфе или конверте, не в телефоне.</span></li>
+    </ol>
+   </div>
+   <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 440 420">
+     <g fill="none" stroke="currentColor" stroke-width="1.6" opacity=".4"><path d="M220 210L90 90M220 210L350 90M220 210L90 330M220 210L350 330"/></g>
+     <circle cx="220" cy="210" r="70" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+     <use href="#i-lock" x="190" y="164" width="60" height="60" style="color:var(--accent)"/>
+     <text x="220" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="currentColor">Ваш аккаунт</text>
+     <g fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"><circle cx="90" cy="90" r="50"/><circle cx="350" cy="90" r="50"/><circle cx="90" cy="330" r="50"/><circle cx="350" cy="330" r="50"/></g>
+     <use href="#i-phone" x="60" y="60" width="60" height="60"/>
+     <use href="#i-keyring" x="320" y="60" width="60" height="60"/>
+     <use href="#i-safe" x="60" y="300" width="60" height="60"/>
+     <use href="#i-paper" x="320" y="300" width="60" height="60"/>
+     <g font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--surface)" text-anchor="middle">
+      <circle cx="125" cy="55" r="13" fill="var(--accent)"/><text x="125" y="60">1</text>
+      <circle cx="385" cy="55" r="13" fill="var(--accent)"/><text x="385" y="60">2</text>
+      <circle cx="125" cy="295" r="13" fill="var(--accent)"/><text x="125" y="300">3</text>
+      <circle cx="385" cy="295" r="13" fill="var(--accent)"/><text x="385" y="300">4</text>
+     </g>
+    </svg>
+   </div>
+  </div>
+
+  <h3 style="margin-top:48px">Где что хранить</h3>
+  <p class="muted">Правило простое: никакие два способа входа не должны лежать в одном месте. Тогда кража сумки или пожар не лишат вас аккаунта.</p>
+  <div class="places">
+   <div class="place">
+    <svg aria-hidden="true"><use href="#i-phone"/></svg>
+    <h3>При себе</h3>
+    <p>Телефон с блокировкой экрана и основной ключ на связке.</p>
+    <div class="what"><span>Authenticator</span><span>Ключ №1</span></div>
+   </div>
+   <div class="place">
+    <svg aria-hidden="true"><use href="#i-home"/></svg>
+    <h3>Дома</h3>
+    <p>В ящике или сейфе, отдельно от повседневных вещей.</p>
+    <div class="what"><span>Ключ №2</span><span>Коды восстановления</span></div>
+   </div>
+   <div class="place">
+    <svg aria-hidden="true"><use href="#i-safe"/></svg>
+    <h3>В другом месте</h3>
+    <p>У близкого человека в запечатанном конверте или в банковской ячейке.</p>
+    <div class="what"><span>Мастер-пароль</span><span>Копия кодов</span></div>
+   </div>
+  </div>
+
+  <div class="dont">
+   <div class="yes">
+    <h3><svg aria-hidden="true"><use href="#i-check"/></svg>Делайте так</h3>
+    <ul>
+     <li>Регистрируйте в аккаунте оба ключа — каждый отдельно.</li>
+     <li>Для каждого ключа задайте свой PIN.</li>
+     <li>Новый код восстановления — сразу уничтожьте старую бумагу.</li>
+     <li>Раз в полгода проверяйте вход каждым способом.</li>
+    </ul>
+   </div>
+   <div class="no">
+    <h3><svg aria-hidden="true"><use href="#i-x"/></svg>Так не делайте</h3>
+    <ul>
+     <li>Не фотографируйте коды и не храните их в заметках телефона.</li>
+     <li>Не сообщайте коды и числа из Authenticator никому, даже «поддержке».</li>
+     <li>Не одобряйте запрос входа, который вы не начинали.</li>
+     <li>Не держите оба ключа на одной связке.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PASSKEY -->
+<section id="passkey">
+ <div class="wrap two">
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 440 300">
+    <use href="#i-laptop" x="20" y="50" width="170" height="170"/>
+    <path d="M196 140h50" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 5"/>
+    <path d="M240 133l8 7-8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#i-key" x="255" y="70" width="160" height="140" style="color:var(--accent)"/>
+    <g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" opacity=".7">
+     <path d="M335 92a26 26 0 0 1 0 40"/><path d="M347 82a40 40 0 0 1 0 60" opacity=".6"/>
+    </g>
+    <g font-family="system-ui,sans-serif" font-size="14" fill="currentColor" text-anchor="middle">
+     <text x="105" y="250" font-weight="700">Сайт аккаунта</text>
+     <text x="105" y="270" opacity=".7">«Добавить ключ доступа»</text>
+     <text x="335" y="250" font-weight="700">Касание ключа</text>
+     <text x="335" y="270" opacity=".7">после ввода PIN</text>
+    </g>
+   </svg>
+  </div>
+  <div>
+   <span class="kicker">Passkey на ключе</span>
+   <h2>Как записать ключ доступа на YubiKey</h2>
+   <p class="muted">Общая схема для Microsoft и Google. Точные пункты меню — в инструкции ниже.</p>
+   <ol class="steps">
+    <li><b>Задайте PIN ключа</b><span>Windows: Параметры → Учётные записи → Варианты входа → Ключ безопасности → Управление. Ubuntu: <code>ykman fido access change-pin</code>.</span></li>
+    <li><b>Откройте страницу безопасности аккаунта</b><span>Выберите «Добавить ключ доступа» и вариант «Ключ безопасности».</span></li>
+    <li><b>Вставьте ключ, введите PIN, коснитесь ключа</b><span>Passkey записывается внутрь ключа и не покидает его.</span></li>
+    <li><b>Повторите со вторым ключом</b><span>Скопировать passkey с ключа на ключ нельзя — запасной ключ регистрируется так же, отдельно.</span></li>
+    <li><b>Подпишите ключи в аккаунте</b><span>Например, «Ключ 1 — связка», «Ключ 2 — дом», чтобы при потере удалить нужный.</span></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- GUIDES -->
+<section id="guides">
+ <div class="wrap">
+  <span class="kicker">Пошаговые инструкции</span>
+  <h2>Чек-листы: отмечайте сделанное</h2>
+  <p class="lead">Отметки сохраняются в этом браузере — можно вернуться позже и продолжить с того же места.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="guide" role="tabpanel"></div>
+ </div>
+</section>
+
+<!-- SMS -->
+<section id="sms">
+ <div class="wrap two">
+  <div>
+   <span class="kicker">Google · если SMS не приходит</span>
+   <h2>Код по SMS не приходит</h2>
+   <p class="lead">Бывает, что оператор блокирует рассылки от Google. Идите по шагам сверху вниз и остановитесь, как только войдёте.</p>
+   <div class="note warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><p>Не запрашивайте код много раз подряд: действует только последний, а после превышения лимита придётся ждать 24 часа.</p></div>
+   <p class="small muted" style="margin-top:16px">Google рекомендует добавить номер телефона и восстановление по SMS как дополнительный способ. Но основными должны оставаться приложение, ключи и коды.</p>
+  </div>
+  <div class="flow">
+   <div class="fstep"><svg aria-hidden="true"><use href="#i-call"/></svg><p><b>Выберите звонок</b> вместо SMS — голосовой код часто проходит, когда SMS заблокированы.</p></div>
+   <div class="farrow"></div>
+   <div class="fstep"><svg aria-hidden="true"><use href="#i-switch"/></svg><p><b>«Другой способ»</b> (Try another way): запрос на телефоне, резервный код, passkey или ключ.</p></div>
+   <div class="farrow"></div>
+   <div class="fstep"><svg aria-hidden="true"><use href="#i-signal"/></svg><p><b>Проверьте телефон:</b> номер, сигнал, режим полёта, «Спам» и заблокированные сообщения, отключите VPN.</p></div>
+   <div class="farrow"></div>
+   <div class="fstep"><svg aria-hidden="true"><use href="#i-operator"/></svg><p><b>Позвоните оператору:</b> попросите разблокировать сообщения с коротких номеров Google.</p></div>
+   <div class="farrow"></div>
+   <div class="fstep end"><svg aria-hidden="true"><use href="#i-recover"/></svg><p><b>Не помогло</b> — восстановление: <a href="https://accounts.google.com/signin/recovery" rel="noopener">accounts.google.com/signin/recovery</a>.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+ <div class="wrap">
+  <span class="kicker">Словарик</span>
+  <h2>Непонятное слово? Здесь объяснение</h2>
+  <div class="gloss">
+   <div class="term"><b>Двухэтапная проверка (2FA)</b><p>Вход требует пароль и ещё одно подтверждение — с телефона или ключа.</p></div>
+   <div class="term"><b>Аутентификатор</b><p>Приложение на телефоне (Microsoft Authenticator), которое подтверждает вход или показывает 6-значный код. Работает без SMS.</p></div>
+   <div class="term"><b>Passkey (ключ доступа)</b><p>Вход без пароля: подтверждение PIN-кодом и касанием ключа. Не работает на поддельных сайтах.</p></div>
+   <div class="term"><b>Аппаратный ключ</b><p>Маленькое USB-устройство с NFC, например YubiKey Security Key NFC. Хранит passkey внутри.</p></div>
+   <div class="term"><b>PIN ключа</b><p>Код, который защищает сам ключ. Если ключ украдут, без PIN им не воспользоваться.</p></div>
+   <div class="term"><b>Код восстановления</b><p>Одноразовый запасной код на бумаге — на случай, если потеряны телефон и ключи.</p></div>
+   <div class="term"><b>Мастер-пароль</b><p>Единственный пароль, который нужно помнить: он открывает менеджер паролей. Лучше фраза из 5–6 случайных слов.</p></div>
+   <div class="term"><b>Фишинг</b><p>Поддельное письмо или сайт, который выглядит как настоящий и выманивает пароль.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download">
+ <div class="wrap">
+  <span class="kicker">Файлы</span>
+  <h2>Скачать памятки</h2>
+  <p class="lead">PDF — двусторонний лист A4 для печати: на лицевой стороне основная защита, на обороте мастер-пароль и аппаратный ключ. Word — для правки, Markdown — для заметок.</p>
+  <div class="dl" id="dl"></div>
+  <div class="zip">
+   <p><b>Все 9 файлов одним архивом</b><br><span class="small muted">Microsoft, Google и Ubuntu в форматах PDF, DOCX и MD</span></p>
+   <a class="btn primary" href="dist/Bezopasnost_akkauntov_2026-12-21.zip" download><svg width="18" height="18" aria-hidden="true"><use href="#i-dl"/></svg>Скачать ZIP</a>
+  </div>
+ </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+ <div class="wrap">
+  <!-- wadi-donate -->
+  <section class="wadi-support" aria-labelledby="wadi-support-title">
+   <div class="wadi-support-grid">
+    <div class="wadi-support-bank">
+     <img src="assets/donate-qr.png" alt="QR-код для поддержки разработки через Т-Банк" width="240" height="237">
+     <p><a href="assets/donate-qr.png" target="_blank" rel="noopener">Открыть QR-код</a></p>
+    </div>
+    <div>
+     <h2 id="wadi-support-title">Поддержать разработку</h2>
+     <p>Все программные продукты, инженерные калькуляторы и утилиты предоставляются бесплатно.</p>
+     <p>Если проект оказался полезен, вы можете поддержать его дальнейшее развитие добровольным взносом.</p>
+     <p><strong>Поддержать через Т-Банк</strong></p>
+     <p>Отсканируйте этот QR-код в вашем банковском приложении.</p>
+     <p class="wadi-amounts">100 ₽ · 300 ₽ · 500 ₽ · 1000 ₽ · Любая сумма</p>
+     <p class="wadi-free">Добровольно · Безвозмездно · Без обязательств</p>
+     <p>Средства направляются на развитие проектов, разработку новых инструментов, тестирование, поддержку и обновление программного обеспечения.</p>
+     <p class="wadi-fine">Перечисление средств не является оплатой товаров, работ, услуг или программных лицензий и не предусматривает встречных обязательств.</p>
+     <p><strong>Спасибо за поддержку!</strong></p>
+    </div>
+   </div>
+  </section>
+  <!-- /wadi-donate -->
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Безопасность аккаунтов · Microsoft v1.1 · Google v1.2 · Ubuntu v1.0 · 21.12.2026</span>
+  <span><a href="https://github.com/wadi-li/account-security-guides">Исходники на GitHub</a></span>
+ </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
