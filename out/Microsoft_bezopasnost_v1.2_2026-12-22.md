@@ -1,6 +1,6 @@
 # Аккаунт Microsoft: защита без SMS
 
-**Версия 1.1 от 21.12.2026** · файл `Microsoft_bezopasnost_v1.1_2026-12-21.md`
+**Версия 1.2 от 22.12.2026** · файл `Microsoft_bezopasnost_v1.2_2026-12-22.md`
 
 Microsoft Authenticator, двухэтапная проверка, код восстановления и passkey на YubiKey
 
@@ -21,7 +21,7 @@ Microsoft Authenticator, двухэтапная проверка, код вос�
 - [ ] **Безопасность → Управление способами входа** (Security → Manage how I sign in) → **Добавить новый способ входа или проверки** (Add a new way to sign in or verify) → приложение Authenticator.
 - [ ] Включите **двухэтапную проверку** (Two-step verification). Держите минимум два независимых способа подтверждения.
 - [ ] Включите **Учётная запись без пароля** (Passwordless account) → подтвердите запрос в Authenticator (число на экране + ПИН/биометрия).
-- [ ] В Authenticator включите **резервное копирование в облако** (Cloud backup): Android — аккаунт Google, iPhone — iCloud.
+- [ ] В Authenticator включите **резервное копирование в облако** (Cloud backup). Android: до января 2027 года — личный аккаунт Microsoft, с января 2027 года — резервная копия Google. iPhone — iCloud. Вход без пароля в копию не попадает: на новом телефоне подключите его заново.
 - [ ] Удалите слабые способы: номер телефона/SMS и почты, защищённые хуже самого аккаунта.
 - [ ] **Пароли приложений** (App passwords) создавайте только для старых программ, которые не умеют 2FA.
 
@@ -83,6 +83,7 @@ Microsoft Authenticator, двухэтапная проверка, код вос�
 
 | Версия | Дата | Изменения |
 |---|---|---|
+| 1.2 | 22.12.2026 | Исправлено место хранения копии Authenticator на Android: до января 2027 года — личный аккаунт Microsoft, затем резервная копия Google. Уточнено, что вход без пароля не копируется. |
 | 1.1 | 21.12.2026 | Пакет пересобран с номером версии. Термины сверены с Windows 11 26H2: «Ключи доступа», «Варианты входа → Ключ безопасности → Управление», «Доступ к ключам доступа». |
 | 1.0 | декабрь 2026 | Первая редакция. |
 
@@ -92,4 +93,5 @@ Microsoft Authenticator, двухэтапная проверка, код вос�
 - [Windows 11 release information](https://learn.microsoft.com/windows/release-health/windows11-release-information)
 - [Microsoft Learn: Passkeys in Windows](https://learn.microsoft.com/en-us/windows/security/identity-protection/passkeys/)
 - [Microsoft Support: Manage your saved passkeys](https://support.microsoft.com/en-nz/accounts-billing/security/manage-your-saved-passkeys)
+- [Microsoft Support: Back up codes in Microsoft Authenticator](https://support.microsoft.com/en-us/authenticator/back-up-your-accounts-in-microsoft-authenticator)
 - [Microsoft Support: How to get a Microsoft account recovery code](https://support.microsoft.com/en-us/accounts-billing/manage/how-to-get-a-microsoft-account-recovery-code)

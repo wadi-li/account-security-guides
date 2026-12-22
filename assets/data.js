@@ -6,7 +6,8 @@ window.GUIDES = {
    "id": "microsoft",
    "title": "Аккаунт Microsoft: защита без SMS",
    "subtitle": "Microsoft Authenticator, двухэтапная проверка, код восстановления и passkey на YubiKey",
-   "version": "1.1",
+   "version": "1.2",
+   "dateRu": "22.12.2026",
    "scope": "Термины сверены с Windows 11 версии 26H2 (сборка 26300) и сайтом аккаунта Microsoft. Пункты меню даны на русском, в скобках — английское название. Если интерфейс отличается, ищите по английскому названию.",
    "sections": [
     {
@@ -28,7 +29,7 @@ window.GUIDES = {
         "**Безопасность → Управление способами входа** (Security → Manage how I sign in) → **Добавить новый способ входа или проверки** (Add a new way to sign in or verify) → приложение Authenticator.",
         "Включите **двухэтапную проверку** (Two-step verification). Держите минимум два независимых способа подтверждения.",
         "Включите **Учётная запись без пароля** (Passwordless account) → подтвердите запрос в Authenticator (число на экране + ПИН/биометрия).",
-        "В Authenticator включите **резервное копирование в облако** (Cloud backup): Android — аккаунт Google, iPhone — iCloud.",
+        "В Authenticator включите **резервное копирование в облако** (Cloud backup). Android: до января 2027 года — личный аккаунт Microsoft, с января 2027 года — резервная копия Google. iPhone — iCloud. Вход без пароля в копию не попадает: на новом телефоне подключите его заново.",
         "Удалите слабые способы: номер телефона/SMS и почты, защищённые хуже самого аккаунта.",
         "**Пароли приложений** (App passwords) создавайте только для старых программ, которые не умеют 2FA."
        ]
@@ -111,11 +112,16 @@ window.GUIDES = {
     }
    ],
    "files": {
-    "pdf": "out/Microsoft_bezopasnost_v1.1_2026-12-21.pdf",
-    "docx": "out/Microsoft_bezopasnost_v1.1_2026-12-21.docx",
-    "md": "out/Microsoft_bezopasnost_v1.1_2026-12-21.md"
+    "pdf": "out/Microsoft_bezopasnost_v1.2_2026-12-22.pdf",
+    "docx": "out/Microsoft_bezopasnost_v1.2_2026-12-22.docx",
+    "md": "out/Microsoft_bezopasnost_v1.2_2026-12-22.md"
    },
    "changelog": [
+    {
+     "v": "1.2",
+     "d": "22.12.2026",
+     "t": "Исправлено место хранения копии Authenticator на Android: до января 2027 года — личный аккаунт Microsoft, затем резервная копия Google. Уточнено, что вход без пароля не копируется."
+    },
     {
      "v": "1.1",
      "d": "21.12.2026",
@@ -145,6 +151,10 @@ window.GUIDES = {
      "url": "https://support.microsoft.com/en-nz/accounts-billing/security/manage-your-saved-passkeys"
     },
     {
+     "name": "Microsoft Support: Back up codes in Microsoft Authenticator",
+     "url": "https://support.microsoft.com/en-us/authenticator/back-up-your-accounts-in-microsoft-authenticator"
+    },
+    {
      "name": "Microsoft Support: How to get a Microsoft account recovery code",
      "url": "https://support.microsoft.com/en-us/accounts-billing/manage/how-to-get-a-microsoft-account-recovery-code"
     }
@@ -155,6 +165,7 @@ window.GUIDES = {
    "title": "Аккаунт Google: защита без SMS",
    "subtitle": "Аутентификатор, двухэтапная аутентификация, резервные коды и passkey на YubiKey",
    "version": "1.2",
+   "dateRu": "21.12.2026",
    "scope": "Пути сверены со справкой Google. Пункты меню даны на русском, в скобках — английское название. Для Windows 11 26H2 указаны актуальные пути системных настроек.",
    "sections": [
     {
@@ -305,6 +316,7 @@ window.GUIDES = {
    "title": "Ubuntu: защита Ubuntu One и входа в систему",
    "subtitle": "Ubuntu One без SMS, Authenticator, бумажные коды, шифрование диска и YubiKey для входа и sudo",
    "version": "1.0",
+   "dateRu": "21.12.2026",
    "scope": "Для Ubuntu 26.04 LTS (GNOME). Ubuntu One SMS не использует вообще. Важно: YubiKey Security Key NFC умеет только FIDO2/U2F, а 2FA Ubuntu One работает по OATH. Поэтому Ubuntu One защищаем Authenticator и бумажными кодами, а ключом — вход в систему, sudo, SSH и аккаунты Microsoft/Google в браузере.",
    "sections": [
     {

@@ -61,7 +61,7 @@
     panel.setAttribute('aria-labelledby','tab-'+id);
     store.set('asg-tab',id);
     var st=load(id),total=0;
-    var h='<div class="guide-head"><div><h3>'+esc(p.title)+'</h3><p class="muted small" style="margin:0">'+esc(p.subtitle)+' · версия '+p.version+' от '+G.dateRu+'</p></div>'+
+    var h='<div class="guide-head"><div><h3>'+esc(p.title)+'</h3><p class="muted small" style="margin:0">'+esc(p.subtitle)+' · версия '+p.version+' от '+p.dateRu+'</p></div>'+
       '<div class="progress"><div class="bar"><i id="pbar"></i></div><div class="t"><span id="ptext"></span><button type="button" id="preset">Сбросить отметки</button></div></div></div>'+
       '<p class="scope">'+md(p.scope)+'</p>';
     p.sections.forEach(function(s,si){

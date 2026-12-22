@@ -8,12 +8,13 @@ KEYS = {"Microsoft_bezopasnost": "microsoft", "Google_bezopasnost": "google", "U
 
 data = {"date": DATE, "dateRu": DATE_RU, "packages": []}
 for p in PACKAGES:
-    base = f"{p['slug']}_v{p['version']}_{DATE}"
+    base = f"{p['slug']}_v{p['version']}_{p.get('date', DATE)}"
     data["packages"].append({
         "id": KEYS[p["slug"]],
         "title": p["title"],
         "subtitle": p["subtitle"],
         "version": p["version"],
+        "dateRu": p.get("date_ru", DATE_RU),
         "scope": p["scope"],
         "sections": [{"title": s["title"], "levels": [{"name": n, "items": it} for n, it in s["levels"]]}
                      for s in p["sections"]],

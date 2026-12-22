@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-import re, os
+import re, os, sys
 from content import PACKAGES, DATE, DATE_RU
 
-OUT = "/home/user/workspace/security-guides/out"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 os.makedirs(OUT, exist_ok=True)
 TOKEN = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`)")
 
@@ -18,10 +18,10 @@ def tokens(s):
             yield "t", part
 
 def fname(p, ext):
-    return f"{p['slug']}_v{p['version']}_{DATE}.{ext}"
+    return f"{p['slug']}_v{p['version']}_{p.get('date', DATE)}.{ext}"
 
 def vline(p):
-    return f"Версия {p['version']} от {DATE_RU}"
+    return f"Версия {p['version']} от {p.get('date_ru', DATE_RU)}"
 
 # ---------------- Markdown ----------------
 def build_md(p):
@@ -207,6 +207,11 @@ def build_pdf(p):
              KeepInFrame(fw, fh, page2, mode="shrink")]
     doc.build(story)
 
+# python build.py            — все пакеты
+# python build.py microsoft  — только указанные
+only = [a.lower() for a in sys.argv[1:]]
 for p in PACKAGES:
+    if only and not any(p["slug"].lower().startswith(a) for a in only):
+        continue
     build_md(p); build_docx(p); build_pdf(p)
 print("done")
