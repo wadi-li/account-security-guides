@@ -57,6 +57,7 @@
    <a href="#reserve">Резерв</a>
    <a href="#guides">Инструкции</a>
    <a href="#sms">Нет SMS</a>
+   <a href="#faq">Вопросы</a>
    <a href="#download">Скачать</a>
    <a href="#donate">Поддержать</a>
   </nav>
@@ -157,7 +158,7 @@
    <div class="level">
     <div class="meter" aria-label="Уровень 1 из 3"><i class="f"></i><i></i><i></i></div>
     <h3>Минимальный</h3>
-    <p class="muted small">15 минут. Бесплатно.</p>
+    <p class="muted small">Бесплатно.</p>
     <ul>
      <li><svg aria-hidden="true"><use href="#i-mail"/></svg>Регистрация по почте, не по телефону</li>
      <li><svg aria-hidden="true"><use href="#i-pass"/></svg>Уникальный длинный пароль</li>
@@ -168,7 +169,7 @@
    <div class="level rec">
     <div class="meter" aria-label="Уровень 2 из 3"><i class="f"></i><i class="f"></i><i></i></div>
     <h3>Необходимый / комфортный <span class="tag">рекомендуем</span></h3>
-    <p class="muted small">30 минут. Бесплатно, нужен смартфон.</p>
+    <p class="muted small">Бесплатно, нужен смартфон.</p>
     <ul>
      <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Microsoft Authenticator</li>
      <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Двухэтапная проверка включена</li>
@@ -213,7 +214,7 @@
    <div>
     <span class="kicker">Схема резерва</span>
     <h2>Один способ потерян — входите другим</h2>
-    <p class="lead">Главная причина потери аккаунта — не взлом, а утрата единственного способа входа. Поэтому способов всегда несколько.</p>
+    <p class="lead">Аккаунт можно потерять и без взлома: достаточно лишиться единственного способа входа. Поэтому способов должно быть несколько.</p>
     <ol class="steps">
      <li><b>Authenticator на телефоне</b><span>Ежедневный способ: нажать «Одобрить» и ввести число с экрана.</span></li>
      <li><b>Основной ключ YubiKey</b><span>На связке ключей. Вставить в USB или приложить к телефону (NFC).</span></li>
@@ -243,7 +244,7 @@
   </div>
 
   <h3 style="margin-top:48px">Где что хранить</h3>
-  <p class="muted">Правило простое: никакие два способа входа не должны лежать в одном месте. Тогда кража сумки или пожар не лишат вас аккаунта.</p>
+  <p class="muted">Правило простое: не держите все способы входа в одном месте. Тогда кража сумки или пожар не лишат вас аккаунта.</p>
   <div class="places">
    <div class="place">
     <svg aria-hidden="true"><use href="#i-phone"/></svg>
@@ -255,13 +256,13 @@
     <svg aria-hidden="true"><use href="#i-home"/></svg>
     <h3>Дома</h3>
     <p>В ящике или сейфе, отдельно от повседневных вещей.</p>
-    <div class="what"><span>Ключ №2</span><span>Коды восстановления</span></div>
+    <div class="what"><span>Ключ №2</span><span>Мастер-пароль</span></div>
    </div>
    <div class="place">
     <svg aria-hidden="true"><use href="#i-safe"/></svg>
     <h3>В другом месте</h3>
     <p>У близкого человека в запечатанном конверте или в банковской ячейке.</p>
-    <div class="what"><span>Мастер-пароль</span><span>Копия кодов</span></div>
+    <div class="what"><span>Коды восстановления</span></div>
    </div>
   </div>
 
@@ -342,7 +343,7 @@
    <h2>Код по SMS не приходит</h2>
    <p class="lead">Бывает, что оператор блокирует рассылки от Google. Идите по шагам сверху вниз и остановитесь, как только войдёте.</p>
    <div class="note warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><p>Не запрашивайте код много раз подряд: действует только последний, а после превышения лимита придётся ждать 24 часа.</p></div>
-   <p class="small muted" style="margin-top:16px">Google рекомендует добавить номер телефона и восстановление по SMS как дополнительный способ. Но основными должны оставаться приложение, ключи и коды.</p>
+   <p class="small muted" style="margin-top:16px">Рекомендуется добавить номер телефона и восстановление по SMS как запасной способ. Но основными должны оставаться приложение, ключи и коды.</p>
   </div>
   <div class="flow">
    <div class="fstep"><svg aria-hidden="true"><use href="#i-call"/></svg><p><b>Выберите звонок</b> вместо SMS — голосовой код часто проходит, когда SMS заблокированы.</p></div>
@@ -373,6 +374,33 @@
    <div class="term"><b>Мастер-пароль</b><p>Единственный пароль, который нужно помнить: он открывает менеджер паролей. Лучше фраза из 5–6 случайных слов.</p></div>
    <div class="term"><b>Фишинг</b><p>Поддельное письмо или сайт, который выглядит как настоящий и выманивает пароль.</p></div>
   </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+ <div class="wrap">
+  <span class="kicker">Частые вопросы</span>
+  <h2>Что делать, если…</h2>
+  <p class="lead">Нажмите на вопрос, чтобы увидеть ответ.</p>
+  <div class="faq">
+   <h3>Телефон и приложение</h3>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span>Я потерял телефон. Как войти?</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Войдите другим способом: ключом YubiKey или кодом с бумаги. Затем удалите потерянный телефон из способов входа и добавьте новый.</p><p>Если других способов не осталось, остаётся только восстановление аккаунта, и оно может не сработать. Поэтому запасной способ настройте заранее.</p><p class="small muted">Подробнее: <a href="https://support.google.com/accounts/answer/6103523" rel="noopener">справка Google</a></p></div></details>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-switch"/></svg></span><span>Купил новый телефон. Перенесётся ли Authenticator?</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Частично. Из резервной копии вернутся 6-значные коды. Вход без пароля в аккаунт Microsoft и рабочие аккаунты нужно подключить заново. Копия с iPhone не восстановится на Android и наоборот.</p><p>На Android до января 2027 года копия хранится в личном аккаунте Microsoft, с января 2027 года — в резервной копии Google. Не стирайте старый телефон, пока не проверите вход на новом.</p><p class="small muted">Подробнее: <a href="https://support.microsoft.com/en-us/authenticator/back-up-your-accounts-in-microsoft-authenticator" rel="noopener">справка Microsoft</a></p></div></details>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-signal"/></svg></span><span>Работает ли Authenticator без интернета?</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>6-значные коды — да, телефон создаёт их сам. Важно, чтобы часы телефона шли точно: включите автоматическое время. Для запроса «Одобрить вход» интернет нужен.</p></div></details>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-warn"/></svg></span><span>Пришёл запрос на вход, но я не вхожу. Что делать?</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Нажмите «Отклонить» или «Нет, это не я». Скорее всего, кто-то уже знает ваш пароль. Сами откройте сайт аккаунта, смените пароль и проверьте список устройств и последние действия. По ссылкам из писем не переходите.</p></div></details>
+   <h3>Ключ YubiKey</h3>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-key"/></svg></span><span>Можно ли обойтись одним ключом?</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Можно, если есть и другие способы входа: приложение и коды на бумаге. Но два ключа надёжнее: при потере одного вы войдёте вторым. Скопировать passkey с ключа на ключ нельзя, поэтому каждый ключ добавляется в аккаунт отдельно.</p></div></details>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-thief"/></svg></span><span>Ключ украли. Смогут ли войти в мой аккаунт?</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>С passkey нужен ещё и PIN ключа. После 8 неверных попыток подряд ключ блокируется. Всё равно сразу войдите запасным способом и удалите украденный ключ из аккаунта.</p><p class="small muted">Подробнее: <a href="https://support.yubico.com/s/article/Understanding-YubiKey-PINs" rel="noopener">справка Yubico</a></p></div></details>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span>Забыл PIN ключа. Что делать?</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Узнать старый PIN нельзя, поможет только сброс ключа. Сброс сотрёт все passkey на нём. Сначала войдите в каждый аккаунт другим способом и удалите там этот ключ, потом сбросьте его, задайте новый PIN и добавьте ключ заново.</p><p class="small muted">Подробнее: <a href="https://support.yubico.com/s/article/Understanding-YubiKey-PINs" rel="noopener">справка Yubico</a></p></div></details>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-info"/></svg></span><span>Новый ключ не читается телефоном по NFC</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>У ключей с прошивкой 5.7 и новее NFC выключен на время доставки. Вставьте ключ на 3 секунды в USB-порт компьютера или зарядки, после этого NFC включится. Проверьте также, что NFC включён в телефоне, а чехол не мешает.</p><p class="small muted">Подробнее: <a href="https://support.yubico.com/s/article/FAQ" rel="noopener">справка Yubico</a>, <a href="https://support.google.com/accounts/answer/6103523" rel="noopener">справка Google</a></p></div></details>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-shield-key"/></svg></span><span>Сколько аккаунтов поместится на ключ?</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>До 100 passkey на Security Key NFC с прошивкой 5.7 и новее, до 25 — на более старой. Обновить прошивку ключа нельзя, поэтому проверяйте её сразу после покупки.</p><p class="small muted">Подробнее: <a href="https://support.yubico.com/s/article/Security-Key-NFC" rel="noopener">характеристики Yubico</a>, <a href="https://support.yubico.com/s/article/FAQ" rel="noopener">вопросы о прошивке</a></p></div></details>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-recover"/></svg></span><span>Google не даёт войти новым ключом</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Это может быть защитная задержка: новый ключ иногда начинает работать только через 7 дней. До этого входите прежним способом. Если в аккаунте уже есть доверенный passkey или ключ, ожидание может быть короче.</p><p class="small muted">Подробнее: <a href="https://support.google.com/accounts/answer/6103523" rel="noopener">справка Google</a></p></div></details>
+   <h3>Коды и Ubuntu</h3>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-paper"/></svg></span><span>Потерял бумагу с кодами. Это опасно?</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Пока вы можете войти, это легко исправить: создайте новые коды, и старые сразу перестанут действовать. Посмотреть прежний код Microsoft нельзя, можно только выпустить новый.</p><p class="small muted">Подробнее: <a href="https://support.microsoft.com/en-us/accounts-billing/manage/how-to-get-a-microsoft-account-recovery-code" rel="noopener">справка Microsoft</a>, <a href="https://support.google.com/accounts/answer/1187538" rel="noopener">справка Google</a></p></div></details>
+   <details class="sec"><summary><span class="ico"><svg aria-hidden="true"><use href="#i-term"/></svg></span><span>Почему YubiKey не подходит для Ubuntu One?</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Ubuntu One принимает одноразовые коды, а Security Key NFC их создавать не умеет. Для Ubuntu One используйте Authenticator и бумажные коды. Для входа в компьютер с Ubuntu, команды sudo и SSH этот ключ подходит.</p><p class="small muted">Подробнее: <a href="https://wiki.ubuntu.com/SSO/FAQs/2FA" rel="noopener">справка Ubuntu</a>, <a href="https://support.yubico.com/s/article/FAQ" rel="noopener">справка Yubico</a></p></div></details>
+  </div>
+  <p class="muted">Не приходит код по SMS? Смотрите <a href="#sms">порядок действий</a>.</p>
  </div>
 </section>
 
