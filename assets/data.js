@@ -315,8 +315,8 @@ window.GUIDES = {
    "id": "ubuntu",
    "title": "Ubuntu: защита Ubuntu One и входа в систему",
    "subtitle": "Ubuntu One без SMS, Authenticator, бумажные коды, шифрование диска и YubiKey для входа и sudo",
-   "version": "1.0",
-   "dateRu": "21.12.2026",
+   "version": "1.1",
+   "dateRu": "22.12.2026",
    "scope": "Для Ubuntu 26.04 LTS (GNOME). Ubuntu One SMS не использует вообще. Важно: YubiKey Security Key NFC умеет только FIDO2/U2F, а 2FA Ubuntu One работает по OATH. Поэтому Ubuntu One защищаем Authenticator и бумажными кодами, а ключом — вход в систему, sudo, SSH и аккаунты Microsoft/Google в браузере.",
    "sections": [
     {
@@ -418,11 +418,16 @@ window.GUIDES = {
     }
    ],
    "files": {
-    "pdf": "out/Ubuntu_bezopasnost_v1.0_2026-12-21.pdf",
-    "docx": "out/Ubuntu_bezopasnost_v1.0_2026-12-21.docx",
-    "md": "out/Ubuntu_bezopasnost_v1.0_2026-12-21.md"
+    "pdf": "out/Ubuntu_bezopasnost_v1.1_2026-12-22.pdf",
+    "docx": "out/Ubuntu_bezopasnost_v1.1_2026-12-22.docx",
+    "md": "out/Ubuntu_bezopasnost_v1.1_2026-12-22.md"
    },
    "changelog": [
+    {
+     "v": "1.1",
+     "d": "22.12.2026",
+     "t": "Обновлена ссылка на справку Ubuntu One: страница переехала на новый адрес. Инструкции не менялись."
+    },
     {
      "v": "1.0",
      "d": "21.12.2026",
@@ -432,7 +437,7 @@ window.GUIDES = {
    "sources": [
     {
      "name": "Ubuntu SSO: 2-factor authentication FAQ",
-     "url": "https://help.ubuntu.com/community/SSO/FAQs/2FactorAuthentication"
+     "url": "https://wiki.ubuntu.com/SSO/FAQs/2FA"
     },
     {
      "name": "Yubico: pam-u2f",

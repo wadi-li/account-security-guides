@@ -182,7 +182,9 @@ GOOGLE = dict(
 
 UBUNTU = dict(
     slug="Ubuntu_bezopasnost",
-    version="1.0",
+    version="1.1",
+    date="2026-12-22",
+    date_ru="22.12.2026",
     title="Ubuntu: защита Ubuntu One и входа в систему",
     subtitle="Ubuntu One без SMS, Authenticator, бумажные коды, шифрование диска и YubiKey для входа и sudo",
     scope="Для Ubuntu 26.04 LTS (GNOME). Ubuntu One SMS не использует вообще. "
@@ -252,13 +254,14 @@ UBUNTU = dict(
         ]),
     ],
     sources=[
-        ("Ubuntu SSO: 2-factor authentication FAQ", "https://help.ubuntu.com/community/SSO/FAQs/2FactorAuthentication"),
+        ("Ubuntu SSO: 2-factor authentication FAQ", "https://wiki.ubuntu.com/SSO/FAQs/2FA"),
         ("Yubico: pam-u2f", "https://developers.yubico.com/pam-u2f/"),
         ("Yubico: Ubuntu Linux login guide (U2F)", "https://support.yubico.com/s/article/Ubuntu-Linux-login-guide-U2F"),
         ("Ubuntu 26.04 LTS release notes", "https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/"),
         ("Ubuntu Server: 2FA with TOTP/HOTP", "https://ubuntu.com/server/docs/how-to/security/two-factor-authentication-with-totp-or-hotp/"),
     ],
     changelog=[
+        ("1.1", "22.12.2026", "Обновлена ссылка на справку Ubuntu One: страница переехала на новый адрес. Инструкции не менялись."),
         ("1.0", DATE_RU, "Первая редакция для Ubuntu 26.04 LTS."),
     ],
 )

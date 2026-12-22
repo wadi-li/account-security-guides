@@ -1,6 +1,6 @@
 # Ubuntu: защита Ubuntu One и входа в систему
 
-**Версия 1.0 от 21.12.2026** · файл `Ubuntu_bezopasnost_v1.0_2026-12-21.md`
+**Версия 1.1 от 22.12.2026** · файл `Ubuntu_bezopasnost_v1.1_2026-12-22.md`
 
 Ubuntu One без SMS, Authenticator, бумажные коды, шифрование диска и YubiKey для входа и sudo
 
@@ -80,11 +80,12 @@ Ubuntu One без SMS, Authenticator, бумажные коды, шифрова�
 
 | Версия | Дата | Изменения |
 |---|---|---|
+| 1.1 | 22.12.2026 | Обновлена ссылка на справку Ubuntu One: страница переехала на новый адрес. Инструкции не менялись. |
 | 1.0 | 21.12.2026 | Первая редакция для Ubuntu 26.04 LTS. |
 
 ## Источники
 
-- [Ubuntu SSO: 2-factor authentication FAQ](https://help.ubuntu.com/community/SSO/FAQs/2FactorAuthentication)
+- [Ubuntu SSO: 2-factor authentication FAQ](https://wiki.ubuntu.com/SSO/FAQs/2FA)
 - [Yubico: pam-u2f](https://developers.yubico.com/pam-u2f/)
 - [Yubico: Ubuntu Linux login guide (U2F)](https://support.yubico.com/s/article/Ubuntu-Linux-login-guide-U2F)
 - [Ubuntu 26.04 LTS release notes](https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/)
