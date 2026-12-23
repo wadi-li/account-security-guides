@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Список приложений</title><link rel="stylesheet" href="../assets/style.css">
+<style>main{max-width:900px;margin:auto;padding:24px}table{display:block;overflow-x:auto;border-collapse:collapse}td,th{border:1px solid #888;padding:8px}pre{overflow:auto;padding:12px;background:#e8edf1;color:#18232b}a{text-decoration:underline}</style>
+</head><body><main><p><a href="../index.html#extra">← К памяткам</a></p><h1>Сбор списка приложений Windows и Android</h1>
+<p>Скрипт ничего не устанавливает и никуда не отправляет. Результаты содержат список ваших программ. Храните их вне репозитория.</p>
+<p>В PowerShell из папки проекта:</p>
+<pre><code class="language-powershell">.\scripts\Get-AppInventory.ps1
+</code></pre>
+<p>Для Android установите официальные <a href="https://developer.android.com/tools/releases/platform-tools">Android SDK Platform Tools</a>. На телефоне откройте «Настройки → Сведения о телефоне → Сведения о ПО» и семь раз нажмите «Номер сборки». Затем включите «Для разработчиков → Отладка по USB». Подключите телефон кабелем с передачей данных, разблокируйте его и подтвердите отпечаток компьютера. Запустите:</p>
+<pre><code class="language-powershell">.\scripts\Get-AppInventory.ps1 -AdbPath 'C:\platform-tools\adb.exe'
+</code></pre>
+<p>Укажите свой путь к adb.exe. Если adb есть в PATH, параметр не нужен. Команда <code>adb devices</code> должна показать статус <code>device</code>. При <code>unauthorized</code> подтвердите запрос на телефоне. После проверки отключите отладку по USB. Для списка сторонних приложений отдельно можно выполнить <code>adb shell pm list packages -3</code>.</p>
+<p>По умолчанию файлы сохраняются в папку Fido2Inventory в вашем локальном профиле приложения (LocalAppData). Windows собирается из записей удаления программ и пакетов Appx текущего пользователя. Список Appx включает системные компоненты и зависимости. Android выдаёт имена пакетов текущего пользователя ADB, без содержимого приложений. Наличие программы не доказывает поддержку аппаратного ключа.</p></main></body></html>

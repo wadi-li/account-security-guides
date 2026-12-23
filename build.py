@@ -133,9 +133,11 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
 from reportlab.lib import colors
 from xml.sax.saxutils import escape
 
-FD = "/usr/share/fonts/truetype/dejavu/"
-pdfmetrics.registerFont(TTFont("DV", FD + "DejaVuSansCondensed.ttf"))
-pdfmetrics.registerFont(TTFont("DVB", FD + "DejaVuSansCondensed-Bold.ttf"))
+FD = os.environ.get("DEJAVU_FONT_DIR", "/usr/share/fonts/truetype/dejavu/").rstrip("/\\") + os.sep
+regular = "DejaVuSansCondensed.ttf" if os.path.isfile(FD + "DejaVuSansCondensed.ttf") else "DejaVuSans.ttf"
+bold = "DejaVuSansCondensed-Bold.ttf" if os.path.isfile(FD + "DejaVuSansCondensed-Bold.ttf") else "DejaVuSans-Bold.ttf"
+pdfmetrics.registerFont(TTFont("DV", FD + regular))
+pdfmetrics.registerFont(TTFont("DVB", FD + bold))
 pdfmetrics.registerFont(TTFont("DVM", FD + "DejaVuSansMono.ttf"))
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
 registerFontFamily("DV", normal="DV", bold="DVB", italic="DV", boldItalic="DVB")

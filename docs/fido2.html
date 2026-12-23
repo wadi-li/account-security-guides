@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ключ FIDO2</title><link rel="stylesheet" href="../assets/style.css">
+<style>main{max-width:900px;margin:auto;padding:24px}table{display:block;overflow-x:auto;border-collapse:collapse}td,th{border:1px solid #888;padding:8px}pre{overflow:auto;padding:12px;background:#e8edf1;color:#18232b}a{text-decoration:underline}</style>
+</head><body><main><p><a href="../index.html#extra">← К памяткам</a></p><h1>Аппаратный ключ FIDO2: простая инструкция</h1>
+<p>Ключ — маленькое USB-устройство. При входе сайт просит вставить ключ и коснуться его. Иногда нужен PIN самого ключа. У каждого сайта своя запись на ключе.</p>
+<h2>Перед началом</h2>
+<ol>
+<li>Проверьте модель. Здесь рассматривается Yubico Security Key NFC. Он поддерживает FIDO2 и U2F, но не создаёт шестизначные коды Authenticator. У других моделей возможности отличаются.</li>
+<li>Подготовьте запасной ключ или другой способ входа и сохраните коды восстановления. Не удаляйте старые способы входа до проверки новых.</li>
+<li>В Windows откройте «Параметры → Учётные записи → Варианты входа → Ключ безопасности → Управление». Вставьте ключ и задайте PIN. PIN Windows Hello и PIN ключа — разные коды.</li>
+<li>На Android включите NFC в настройках подключений. При запросе вставьте ключ в USB или приложите его к области NFC на задней крышке. Для USB-A может понадобиться переходник USB-C.</li>
+</ol>
+<h2>Добавление на сайт</h2>
+<ol>
+<li>Откройте сайт вручную и войдите обычным способом.</li>
+<li>В настройках безопасности найдите «Ключи доступа» (Passkeys) или «Ключ безопасности» (Security key).</li>
+<li>Нажмите «Добавить». В окне выбора устройства выберите «Ключ безопасности». Если предложен Windows Hello, ищите «Другой способ» или «Использовать другое устройство».</li>
+<li>Введите PIN ключа, коснитесь сенсора или приложите ключ к NFC. Следуйте подсказкам.</li>
+<li>Повторите для запасного ключа. Проверьте вход в отдельном окне, сохранив исходный вход.</li>
+</ol>
+<h2>Управление</h2>
+<p>Удалить доступ к аккаунту можно в его настройках безопасности. Список сохранённых на ключе записей можно посмотреть в Yubico Authenticator на компьютере, если модель и версия приложения поддерживают эту функцию. Windows может показывать управление ключом в настройках. Сброс FIDO удаляет записи с ключа. Используйте его только после проверки запасного входа и повторно добавьте ключ на сайты.</p>
+<h2>Где использовать</h2>
+<table>
+<thead>
+<tr>
+<th>Сервис</th>
+<th>Как подключить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google</td>
+<td>myaccount.google.com → Безопасность → Ключи доступа и электронные ключи → добавить ключ. Выберите аппаратный ключ.</td>
+</tr>
+<tr>
+<td>Microsoft, личный аккаунт</td>
+<td>account.live.com/proofs/manage → добавить способ входа → лицо, отпечаток, PIN или ключ безопасности → ключ безопасности.</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Settings → Password and authentication → Passkeys → Add a passkey.</td>
+</tr>
+<tr>
+<td>Dropbox</td>
+<td>На dropbox.com → Settings → Security. Для физического ключа сначала включите двухэтапную проверку, затем Add рядом с Security keys. Вход с физическим ключом для этой проверки справка ограничивает браузерами Chrome и Firefox.</td>
+</tr>
+<tr>
+<td>Bitwarden</td>
+<td>В веб-хранилище Settings → Security → Two-step login → FIDO2 WebAuthn. Сохраните код восстановления. Возможность входа по passkey настраивается отдельно.</td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td>На сайте ChatGPT → Settings → Security → Passkeys → Add passkey, если пункт доступен для аккаунта.</td>
+</tr>
+<tr>
+<td>Microsoft Entra, работа или учёба</td>
+<td>mysignins.microsoft.com/security-info → добавить метод → ключ безопасности. Доступ зависит от администратора.</td>
+</tr>
+</tbody>
+</table>
+<p>Браузер и приложение могут предлагать разные способы входа. Если приложение не показывает ключ, попробуйте вход на официальном сайте. Установка браузера сама по себе не добавляет поддержку ключа всем сайтам.</p>
+<p>Для входа в Windows аппаратный ключ поддерживается в определённых конфигурациях Microsoft Entra. Для личного аккаунта Microsoft используйте Windows Hello для входа в Windows и ключ для сайтов. Для локального входа в Windows стандартного входа через FIDO2 нет.</p>
+<h2>Если не получилось</h2>
+<p>Проверьте USB, NFC, PIN и выбранное устройство. Не подбирайте PIN: после нескольких ошибок ключ может заблокироваться. Войдите запасным способом и проверьте настройки аккаунта. При потере ключа удалите его из каждого аккаунта.</p>
+<h2>Справка</h2>
+<ul>
+<li><a href="https://www.yubico.com/products/security-key/">Yubico Security Key</a></li>
+<li><a href="https://support.microsoft.com/en-us/accounts-billing/security/create-save-passkey">Microsoft</a></li>
+<li><a href="https://support.google.com/accounts/answer/13548313">Google</a></li>
+<li><a href="https://docs.github.com/en/authentication/authenticating-with-a-passkey/managing-your-passkeys">GitHub</a></li>
+<li><a href="https://help.dropbox.com/account-access/enable-2-factor-authentication">Dropbox</a></li>
+<li><a href="https://bitwarden.com/help/setup-two-step-login-fido/">Bitwarden</a></li>
+<li><a href="https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account">ChatGPT</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/fido2-security-keys">Microsoft Entra и Windows</a></li>
+</ul></main></body></html>
