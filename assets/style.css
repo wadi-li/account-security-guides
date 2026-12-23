@@ -246,3 +246,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   details.sec{box-shadow:none}
   body{background:#fff;color:#000}
 }
+
+/* Кнопка скачивания */
+.btn.primary[href*='.zip'], .btn[href='#download'] {background:#0071C5;border-color:#0071C5;color:#fff;border-radius:10px;justify-content:center}

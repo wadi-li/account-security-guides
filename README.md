@@ -12,9 +12,9 @@
 
 | Пакет | Версия | Что внутри |
 |---|---|---|
-| Microsoft | 1.2 | Регистрация по e-mail без SMS, Microsoft Authenticator, двухэтапная проверка, беспарольный вход, код восстановления, passkey на YubiKey. Термины сверены с Windows 11 версии 26H2 (сборка 26300). |
-| Google | 1.2 | Регистрация без телефона, аутентификатор и Google prompt, резервные коды, раздел «Если SMS не приходит», passkey на YubiKey, Advanced Protection Program. |
-| Ubuntu | 1.1 | Ubuntu One без SMS с Authenticator и бумажными кодами, шифрование диска, YubiKey для sudo, входа в GNOME и SSH через pam-u2f. Для Ubuntu 26.04 LTS. |
+| Microsoft | 1.3 | Регистрация по e-mail без SMS, Microsoft Authenticator, двухэтапная проверка, беспарольный вход, код восстановления, passkey на YubiKey. Термины сверены с Windows 11 версии 26H2 (сборка 26300). |
+| Google | 1.3 | Регистрация без телефона, аутентификатор и Google prompt, резервные коды, раздел «Если SMS не приходит», passkey на YubiKey, Advanced Protection Program. |
+| Ubuntu | 1.2 | Ubuntu One без SMS с Authenticator и бумажными кодами, шифрование диска, YubiKey для sudo, входа в GNOME и SSH через pam-u2f. Для Ubuntu 26.04 LTS. |
 
 Каждый пакет состоит из трёх разделов, и в каждом разделе три уровня: **Минимальный**, **Необходимый / комфортный**, **Аппаратный**.
 
@@ -32,7 +32,7 @@
 
 Номер версии и дата есть в имени файла, в шапке и колонтитуле каждой страницы, в свойствах документа и в таблице «История версий».
 
-Все девять файлов одним архивом: [`dist/Bezopasnost_akkauntov_2026-12-22.zip`](dist/Bezopasnost_akkauntov_2026-12-22.zip). Он же приложен к [последнему релизу](https://github.com/wadi-li/account-security-guides/releases/latest).
+Все девять файлов одним архивом: [`dist/Bezopasnost_akkauntov_2026-12-23.zip`](dist/Bezopasnost_akkauntov_2026-12-23.zip). Он же приложен к [последнему релизу](https://github.com/wadi-li/account-security-guides/releases/latest).
 
 ## Исходники и сборка
 
@@ -51,7 +51,7 @@ python3 build.py        # файлы появятся в out/
 1. Измените текст в `content.py`.
 2. Увеличьте `version` нужного пакета и добавьте строку в его `changelog`.
 3. Укажите дату пакета в его полях `date` и `date_ru` (без них берутся общие `DATE` и `DATE_RU`).
-4. Запустите `python3 build.py microsoft` (или `google`, `ubuntu`; без параметра — все пакеты), затем `python3 build_site_data.py`, и проверьте, что каждый PDF остался на двух страницах (`pdfinfo out/*.pdf | grep Pages`).
+4. Запустите `python3 build.py microsoft` (или `google`, `ubuntu`; без параметра — все пакеты), затем `python3 build_site_data.py` и `python3 build_docs.py`, и проверьте, что каждый PDF остался на двух страницах (`pdfinfo out/*.pdf | grep Pages`).
 
 ## Важные оговорки
 
@@ -63,3 +63,12 @@ python3 build.py        # файлы появятся в out/
 ## Источники
 
 Ссылки на документацию Microsoft, Google, Canonical и Yubico приведены в конце каждой памятки и в `content.py`.
+
+## Простые инструкции
+
+- [Подключить ключ FIDO2](docs/fido2.md)
+- [VPN и настройка защиты](docs/vpn.md)
+- [Собрать список приложений](docs/inventory.md)
+
+
+Персональные списки приложений храните вне репозитория. Скрипт сбора сохраняет их в LocalAppData/Fido2Inventory. Папка Samsung Secure Folder изолирована от обычного ADB.
