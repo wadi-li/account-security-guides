@@ -23,7 +23,7 @@ const path = require('node:path');
       await page.locator('#key-diagnostic button').click();
       assert.match(await page.locator('#key-result').innerText(),/не имеет NFC/);
       await page.locator('#key-browser-check').click();
-      await page.waitForFunction(()=>document.getElementById('key-browser-result').textContent.includes('WebAuthn')); 
+      await page.waitForFunction(()=>document.getElementById('key-browser-result').textContent.includes('WebAuthn'));
       assert.match(await page.locator('#key-browser-result').innerText(),/WebAuthn/);
       await page.locator('#themeBtn').click();
       assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
@@ -34,6 +34,3 @@ const path = require('node:path');
     }
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1});
-
-
-

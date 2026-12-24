@@ -20,4 +20,3 @@ if 'assets/yubikey.css' not in s:
 if 'assets/yubikey.js' not in s:
  s=s.replace('</body>','<script src="assets/yubikey-data.js"></script>\n<script src="assets/yubikey.js"></script>\n</body>')
 p.write_text(s,encoding='utf-8')
-
