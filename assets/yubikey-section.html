@@ -1,0 +1,84 @@
+<section id="yubikey">
+ <div class="wrap">
+  <span class="kicker">Аппаратная аутентификация</span>
+  <h2>YubiKey, FIDO2 и Passkey</h2>
+  <p class="lead">Выберите ключ, проверьте способы входа и разберите проблему. Данные диагностики остаются в браузере.</p>
+  <details class="key-details" open><summary>Как устроена аутентификация</summary>
+   <dl>
+    <dt>FIDO2 и WebAuthn</dt><dd>WebAuthn — интерфейс браузера и сайта для создания и проверки криптографических учётных данных. FIDO2 объединяет WebAuthn и CTAP для связи с аутентификатором.</dd>
+    <dt>FIDO U2F, CTAP1 и CTAP2</dt><dd>U2F обычно служит вторым фактором после пароля. CTAP1 соответствует U2F, CTAP2 поддерживает функции FIDO2, включая проверку пользователя и обнаруживаемые записи.</dd>
+    <dt>Passkey и Discoverable Credentials</dt><dd>Passkey — учётные данные FIDO для входа. Обнаруживаемая запись позволяет выбрать аккаунт без предварительного ввода имени. При входе с проверкой пользователя ключом и PIN или отпечатком возможен беспарольный сценарий. При втором шаге сначала вводится пароль.</dd>
+    <dt>OATH-TOTP и OATH-HOTP</dt><dd>Одноразовые коды вычисляются по времени или счётчику. На YubiKey 5 секреты OATH доступны через совместимое приложение; код может быть выманен фишингом.</dd>
+    <dt>Yubico OTP</dt><dd>Отдельный механизм одноразовых паролей с проверкой на сервере, который поддерживает Yubico OTP.</dd>
+    <dt>PIV, OpenPGP и Challenge-Response</dt><dd>PIV использует смарт-карту и сертификаты, OpenPGP — ключи для подписи и расшифрования. Challenge-Response отвечает на запрос с помощью секрета; требует совместимого ПО.</dd>
+   </dl>
+   <p>Аппаратный passkey хранится на ключе безопасности. Локальный программный ключ привязан к устройству и защищён средствами ОС. Синхронизируемый passkey зашифрованно переносится между устройствами поставщиком. Наличие passkey у сервиса само по себе не подтверждает поддержку YubiKey.</p>
+   <p><a href="https://fidoalliance.org/fido2/">FIDO Alliance</a> · <a href="https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-storage.html">Хранилище YubiKey</a></p>
+  </details>
+  <h3>Сравнение ключей</h3>
+  <label class="key-field">Поиск модели <input id="key-model-search" type="search" placeholder="Например, 5C NFC"></label>
+  <div class="matrix-wrap"><table class="key-table"><thead><tr><th>Модель</th><th>Интерфейсы</th><th>Протоколы</th><th>Passkey на ключе</th><th>Телефон и ограничения</th></tr></thead><tbody id="key-models"></tbody></table></div>
+  <p class="muted small">Все модели поддерживают FIDO2 и U2F. На Windows, Linux и Android доступность зависит от браузера, приложения и интерфейса. Для iOS проверьте разъём и поддержку приложения. Серия 5: до 25 обнаруживаемых записей на прошивках 5.0–5.6 и до 100 на 5.7+. Для Bio действуют 25 на 5.5–5.6 и 100 на 5.7+. Для Security Key проверьте ёмкость конкретной версии в карточке Yubico; современные модели указаны с 100 слотами. Нераспознаваемые записи не занимают эти слоты.</p>
+  <p><a href="https://www.yubico.com/store/yubikey-5-series/">Серия 5</a> · <a href="https://www.yubico.com/products/security-key/">Security Key</a> · <a href="https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-bio-specifics.html">YubiKey Bio</a></p>
+  <h3>Совместимость сервисов</h3>
+  <p>Проверено 24.12.2026 по доступной документации. Отметки относятся к аккаунту сервиса, а не к любому приложению. Серый статус означает отсутствие подтверждения. Подробности и ссылки приведены в каждой строке.</p>
+  <div class="key-controls">
+   <label class="key-field">Поиск сервиса <input id="key-service-search" type="search" placeholder="Например, GitHub"></label>
+   <label class="key-field">Фильтр <select id="key-filter"><option value="all">Все статусы</option><option value="y">Есть подтверждённая поддержка</option><option value="p">Есть ограничения</option><option value="u">Есть неизвестные сведения</option><option value="n">Есть неподдерживаемые функции</option></select></label>
+  </div>
+  <div class="legend"><span class="dot y">Поддерживается</span><span class="dot p">Ограничено</span><span class="dot n">Нет</span><span class="dot u">Не подтверждено</span></div>
+  <p id="key-count" role="status"></p>
+  <div class="matrix-wrap"><table class="key-table"><thead><tr><th>Сервис</th><th>FIDO2 ключ</th><th>U2F</th><th>Passkey</th><th>Passkey на ключе</th><th>TOTP</th><th>Без пароля</th><th>Условия и источник</th></tr></thead><tbody id="key-services"></tbody></table></div>
+  <p class="muted small">USB и NFC зависят от ключа и поддержки транспорта ОС. Windows и Linux обычно используют USB через браузер, Android и iOS могут использовать NFC или USB при поддержке приложения. На Windows и Linux для NFC обычно нужен совместимый считыватель и приложение. На iOS для Lightning проверьте поддержку приложения. Тарифы и исключения указаны в строках, если подтверждены. Для остальных уточните условия по ссылке.</p>
+  <h3>Samsung Galaxy A57</h3>
+  <p>Galaxy A57 5G представлен с Android 16 и One UI 8.5. Проверьте установленную версию в «Настройки → Сведения о телефоне → Сведения о ПО». Обновления и меню зависят от региона.</p>
+  <details class="key-details"><summary>Настроить NFC и USB</summary>
+   <ol><li>В настройках подключений включите NFC. Снимите толстый чехол при проблемах со считыванием.</li><li>Откройте официальный сайт и начните добавление ключа. Приложите NFC-ключ к задней крышке и удерживайте до завершения.</li><li>Для USB-C вставьте ключ напрямую. Для USB-A используйте переходник USB-C с поддержкой передачи данных и OTG.</li><li>При запросе выберите ключ безопасности и подтвердите действие касанием сенсора.</li></ol>
+   <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbfins/">Характеристики Samsung</a>
+  </details>
+  <details class="key-details"><summary>Выбрать поставщика passkey</summary>
+   <ol><li>Найдите в настройках «Ключи доступа» или «Пароли, ключи доступа и автозаполнение».</li><li>Android Credential Manager показывает доступных поставщиков. Выберите Google Password Manager, Samsung Pass или Bitwarden, если установлен и разрешён как поставщик.</li><li>Для аппаратного ключа ищите «Другой способ» или «Ключ безопасности». Если вариант отсутствует, проверьте вход в браузере.</li><li>Bitwarden хранит собственные passkey в хранилище. Для защиты самого Bitwarden ключ как второй фактор добавляется отдельно в веб-хранилище.</li></ol>
+   <a href="https://developers.google.com/identity/passkeys/supported-environments">Google: Credential Manager</a>
+  </details>
+  <details class="key-details"><summary>Yubico Authenticator и Passkey Enabler</summary>
+   <ol><li>Yubico Authenticator работает с OATH на совместимых ключах серии 5. Security Key не поддерживает OATH.</li><li>По документации Yubico, Passkey Enabler требует Android 14 или новее, совместимый ключ и приложение с WebAuthn. Подтверждения отдельного теста на A57 нет.</li><li>Установите приложение из источника, указанного Yubico. Включите его как поставщика в настройках Android. При необходимости сохраните прежнего поставщика как дополнительного.</li><li>Проверьте выбор при регистрации. NFC должен быть включён. Для Bio возможен отпечаток ключа.</li></ol>
+   <div class="key-figures">
+    <figure><img src="assets/yubico-enable-in-settings.jpg" alt="Экран включения поставщика в настройках Android" loading="lazy"><figcaption>Включение поставщика · Yubico</figcaption></figure>
+    <figure><img src="assets/yubico-additional-services.jpg" alt="Выбор дополнительных служб ключей доступа" loading="lazy"><figcaption>Дополнительные службы · Yubico</figcaption></figure>
+    <figure><img src="assets/yubico-use-nfc.jpg" alt="Настройка использования NFC" loading="lazy"><figcaption>Настройка NFC · Yubico</figcaption></figure>
+   </div>
+   <a href="https://docs.yubico.com/software/applications/yubikey-passkey-enabler/configuration.html">Официальная инструкция с иллюстрациями</a> · <a href="https://docs.yubico.com/software/applications/yubikey-passkey-enabler/platforms-and-requirements.html">Требования</a>
+  </details>
+  <details class="key-details"><summary>Samsung Knox Secure Folder</summary>
+   <p>Samsung описывает разблокировку папки по PIN, паролю, рисунку или отпечатку. Поддержка YubiKey для разблокировки не подтверждена. Приложения внутри папки изолированы и могут иметь отдельные настройки и ограничения политики.</p>
+   <a href="https://www.samsung.com/us/support/answer/ANS10001401/">Официальная справка Secure Folder</a>
+  </details>
+  <h3>Диагностика</h3>
+  <p>Выберите параметры. Не вводите пароли, PIN, коды или секреты.</p>
+  <form id="key-diagnostic" class="key-controls">
+   <label class="key-field">Модель <select name="model" id="key-model-select"></select></label>
+   <label class="key-field">Прошивка <select name="firmware"><option>Не знаю</option><option>До 5.7</option><option>5.7 или новее</option></select></label>
+   <label class="key-field">ОС <select name="os"><option>Android</option><option>Windows</option><option>Linux</option><option>iOS</option><option>macOS</option></select></label>
+   <label class="key-field">Android <select name="android"><option>Не знаю</option><option>До 14</option><option>14–15</option><option>16 или новее</option></select></label>
+   <label class="key-field">One UI <select name="oneui"><option>Не знаю</option><option>До 8.5</option><option>8.5 или новее</option></select></label>
+   <label class="key-field">Подключение <select name="transport"><option>USB</option><option>NFC</option></select></label>
+   <label class="key-field">Сервис <select name="service" id="key-service-select"></select></label>
+   <label class="key-field">Тип входа <select name="auth"><option>FIDO2 / Passkey</option><option>U2F</option><option>TOTP</option><option>Другой</option></select></label>
+   <label class="key-field">Поставщик <select name="provider"><option>Не знаю</option><option>Samsung Pass</option><option>Google Password Manager</option><option>Bitwarden</option><option>YubiKey Passkey Enabler</option><option>Другой</option></select></label>
+   <label class="key-field">Ошибка <select name="error" id="key-error"></select></label>
+   <button class="btn primary" type="submit">Показать действия</button>
+  </form>
+  <div id="key-result" class="key-details" aria-live="polite" hidden></div>
+  <h3>Проверка браузера</h3>
+  <p>Проверка показывает доступность WebAuthn и встроенного аутентификатора в контексте браузера. Она не определяет наличие подключённого YubiKey. Credential Manager нельзя надёжно определить из веб-страницы.</p>
+  <button class="btn" type="button" id="key-browser-check">Проверить возможности</button>
+  <p id="key-browser-result" role="status"></p>
+  <p>Внешние тесты открываются отдельно и получают данные только после перехода и ваших действий.</p>
+  <p class="key-links"><a href="https://webauthn.io/">WebAuthn.io</a> · <a href="https://demo.yubico.com/">Yubico Demo</a> · <a href="https://www.yubico.com/">Yubico</a> · <a href="https://developers.yubico.com/">Разработчикам</a> · <a href="https://docs.yubico.com/">Документация</a> · <a href="https://bitwarden.com/help/">Bitwarden</a></p>
+  <details class="key-details"><summary>Два ключа и восстановление</summary>
+   <ol><li>Зарегистрируйте 5C NFC как основной мобильный ключ. Добавьте 5 Nano как отдельный резервный ключ на компьютере.</li><li>Проверьте вход каждым ключом в отдельном окне, сохраняя действующую сессию. Сохраните резервные коды в защищённом месте отдельно от ключей.</li><li>При потере телефона используйте запасной ключ и восстановите доступ к аккаунту. При потере ключа удалите его из настроек каждого сервиса.</li><li>При блокировке PIN прекратите попытки и используйте запасной способ. Сброс FIDO2 необратимо удаляет учётные данные с ключа. После сброса зарегистрируйте ключ заново.</li></ol>
+  </details>
+  <div class="key-links"><button class="btn" id="key-copy" type="button">Копировать инструкции</button> <button class="btn" id="key-print" type="button">Печать раздела</button></div>
+  <p id="key-action-status" role="status"></p>
+ </div>
+</section>

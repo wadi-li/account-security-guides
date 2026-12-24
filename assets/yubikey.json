@@ -1,0 +1,395 @@
+{
+  "checked": "24.12.2026",
+  "services": [
+    {
+      "name": "Samsung Secure Folder / Knox",
+      "states": [
+        "u",
+        "u",
+        "u",
+        "u",
+        "u",
+        "u"
+      ],
+      "url": "https://www.samsung.com/us/support/answer/ANS10001401/",
+      "note": "Разблокировка папки: PIN, пароль, рисунок или отпечаток. Поддержка внешнего ключа не подтверждена."
+    },
+    {
+      "name": "Samsung Account",
+      "states": [
+        "u",
+        "u",
+        "y",
+        "u",
+        "u",
+        "y"
+      ],
+      "url": "https://www.samsung.com/us/support/answer/ANS10005290/",
+      "note": "Samsung подтверждает вход по passkey через Samsung Pass. Внешний ключ не подтверждён.",
+      "links": [
+        [
+          "Справка аккаунта",
+          "https://www.samsung.com/us/support/answer/ANS10002056/"
+        ]
+      ]
+    },
+    {
+      "name": "Samsung Pass",
+      "states": [
+        "u",
+        "u",
+        "y",
+        "u",
+        "u",
+        "y"
+      ],
+      "url": "https://www.samsung.com/us/support/answer/ANS10005290/",
+      "note": "Хранение passkey в Samsung Pass подтверждено для Samsung Account. Хранение на YubiKey не подтверждено."
+    },
+    {
+      "name": "Google Account",
+      "states": [
+        "y",
+        "y",
+        "y",
+        "y",
+        "y",
+        "y"
+      ],
+      "url": "https://support.google.com/accounts/answer/6103523",
+      "note": "Ключ доступа на аппаратном ключе или ключ как второй фактор. Настройки аккаунта определяют доступность."
+    },
+    {
+      "name": "Google Password Manager",
+      "states": [
+        "u",
+        "u",
+        "y",
+        "n",
+        "u",
+        "y"
+      ],
+      "url": "https://support.google.com/chrome/answer/13168025",
+      "note": "Менеджер синхронизируемых ключей. Внешний ключ выбирается отдельно в системном диалоге."
+    },
+    {
+      "name": "Microsoft Account",
+      "states": [
+        "y",
+        "y",
+        "y",
+        "y",
+        "u",
+        "y"
+      ],
+      "url": "https://support.microsoft.com/en-us/accounts-billing/security/create-save-passkey",
+      "note": "Личный аккаунт поддерживает ключи безопасности. Рабочий Entra зависит от политики организации.",
+      "links": [
+        [
+          "Двухэтапная проверка",
+          "https://support.microsoft.com/en-us/accounts-billing/security/how-to-use-two-step-verification-with-your-microsoft-account"
+        ]
+      ]
+    },
+    {
+      "name": "Windows Hello",
+      "states": [
+        "p",
+        "u",
+        "n",
+        "n",
+        "n",
+        "u"
+      ],
+      "url": "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/",
+      "note": "Локальный платформенный аутентификатор. Вход в Windows через ключ зависит от Entra."
+    },
+    {
+      "name": "Bitwarden",
+      "states": [
+        "y",
+        "p",
+        "y",
+        "y",
+        "u",
+        "y"
+      ],
+      "url": "https://bitwarden.com/help/setup-two-step-login-fido/",
+      "note": "FIDO2 как второй шаг доступен бесплатно. До 5 ключей, Premium до 10. Вход по passkey настраивается отдельно: https://bitwarden.com/help/login-with-passkeys/",
+      "links": [
+        [
+          "Вход по passkey",
+          "https://bitwarden.com/help/login-with-passkeys/"
+        ]
+      ]
+    },
+    {
+      "name": "WhatsApp",
+      "states": [
+        "u",
+        "u",
+        "y",
+        "u",
+        "u",
+        "y"
+      ],
+      "url": "https://blog.whatsapp.com/one-billion-people-are-now-protected-with-passkeys-on-whatsapp-plus-more-account-security-features",
+      "note": "Passkeys для входа подтверждены. Внешний FIDO2-ключ отдельно не подтверждён."
+    },
+    {
+      "name": "Telegram",
+      "states": [
+        "u",
+        "u",
+        "y",
+        "u",
+        "u",
+        "y"
+      ],
+      "url": "https://telegram.org/faq",
+      "note": "FAQ подтверждает вход по passkey. Поддержка внешнего ключа отдельно не подтверждена."
+    },
+    {
+      "name": "GitHub",
+      "states": [
+        "y",
+        "p",
+        "y",
+        "y",
+        "y",
+        "y"
+      ],
+      "url": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys",
+      "note": "Passkey может заменить пароль и второй шаг. Ключ безопасности для 2FA регистрируется отдельно.",
+      "links": [
+        [
+          "Двухэтапная проверка",
+          "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication"
+        ]
+      ]
+    },
+    {
+      "name": "GitLab",
+      "states": [
+        "y",
+        "u",
+        "y",
+        "y",
+        "y",
+        "p"
+      ],
+      "url": "https://docs.gitlab.com/auth/passkeys/",
+      "note": "Поддержка аппаратных ключей для WebAuthn; вход по passkey зависит от версии и настроек экземпляра.",
+      "links": [
+        [
+          "Двухэтапная проверка",
+          "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
+        ]
+      ]
+    },
+    {
+      "name": "Gitea",
+      "states": [
+        "y",
+        "u",
+        "n",
+        "n",
+        "y",
+        "u"
+      ],
+      "url": "https://docs.gitea.com/usage/user-setting/multi-factor-authentication/",
+      "note": "Документация описывает WebAuthn как MFA и TOTP. Беспарольный вход зависит от версии и отдельно не подтверждён."
+    },
+    {
+      "name": "Dropbox",
+      "states": [
+        "p",
+        "u",
+        "y",
+        "p",
+        "y",
+        "y"
+      ],
+      "url": "https://help.dropbox.com/account-access/passkey-log-in",
+      "note": "Passkey доступен на Basic, Plus, Professional, Essentials, Family и некоторых бизнес-планах. Аппаратный второй фактор описан отдельно в справке двухэтапной проверки. Хранение passkey на ключе не подтверждено.",
+      "links": [
+        [
+          "Двухэтапная проверка",
+          "https://help.dropbox.com/account-access/enable-2-factor-authentication"
+        ]
+      ]
+    },
+    {
+      "name": "Google Drive",
+      "states": [
+        "y",
+        "y",
+        "y",
+        "y",
+        "y",
+        "y"
+      ],
+      "url": "https://support.google.com/accounts/answer/6103523",
+      "note": "Вход через Google Account, отдельная регистрация для Drive не требуется."
+    },
+    {
+      "name": "Proton",
+      "states": [
+        "y",
+        "u",
+        "p",
+        "p",
+        "y",
+        "n"
+      ],
+      "url": "https://proton.me/support/2fa-security-key",
+      "note": "Ключ безопасности применяется как второй фактор. При настройке требуется приложение TOTP.",
+      "links": [
+        [
+          "Настройка на мобильном",
+          "https://proton.me/support/set-up-fido2-on-mobile"
+        ]
+      ]
+    },
+    {
+      "name": "Apple Account",
+      "states": [
+        "y",
+        "u",
+        "n",
+        "n",
+        "u",
+        "n"
+      ],
+      "url": "https://support.apple.com/en-us/102637",
+      "note": "Ключи безопасности для двухфакторной аутентификации. Требуется не менее двух ключей; passkeys для самого Apple Account отдельно не подтверждены. Используйте совместимые FIDO Certified ключи. На новых устройствах нужен доступ к доверенному номеру или устройству по правилам Apple."
+    },
+    {
+      "name": "Facebook",
+      "states": [
+        "p",
+        "u",
+        "u",
+        "u",
+        "y",
+        "n"
+      ],
+      "url": "https://www.facebook.com/help/",
+      "note": "Доступность зависит от аккаунта. Поддержка хранения passkey на внешнем ключе не подтверждена."
+    },
+    {
+      "name": "Instagram",
+      "states": [
+        "u",
+        "u",
+        "u",
+        "u",
+        "y",
+        "u"
+      ],
+      "url": "https://help.instagram.com/",
+      "note": "Подтверждайте доступные методы в Центре аккаунтов. Внешний FIDO2 не подтверждён."
+    },
+    {
+      "name": "ChatGPT / OpenAI",
+      "states": [
+        "p",
+        "u",
+        "y",
+        "y",
+        "y",
+        "y"
+      ],
+      "url": "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account",
+      "note": "Passkey на аппаратном ключе доступен в зависимости от аккаунта и конфигурации входа. Приложение-аутентификатор описано в справке MFA.",
+      "links": [
+        [
+          "Настройка MFA",
+          "https://help.openai.com/en/articles/7967234-managing-multi-factor-authentication-mfa"
+        ]
+      ]
+    },
+    {
+      "name": "Mail.ru",
+      "states": [
+        "u",
+        "u",
+        "u",
+        "u",
+        "y",
+        "u"
+      ],
+      "url": "https://help.mail.ru/vkmail/settings/2fa/activate/",
+      "note": "Двухфакторная аутентификация доступна через приложение. Внешний FIDO2 не подтверждён."
+    },
+    {
+      "name": "Яндекс ID",
+      "states": [
+        "u",
+        "u",
+        "u",
+        "u",
+        "y",
+        "u"
+      ],
+      "url": "https://www.yandex.ru/support/id/ru/authorization/key-ya-app",
+      "note": "Яндекс Ключ создаёт одноразовые коды. Внешний FIDO2 не подтверждён."
+    }
+  ],
+  "models": [
+    {
+      "name": "YubiKey 5 Nano",
+      "port": "USB-A",
+      "kind": "5",
+      "note": "Постоянная установка; неудобен для телефона"
+    },
+    {
+      "name": "YubiKey 5C Nano",
+      "port": "USB-C",
+      "kind": "5",
+      "note": "Постоянная установка; без NFC"
+    },
+    {
+      "name": "YubiKey 5 NFC",
+      "port": "USB-A / NFC",
+      "kind": "5",
+      "note": "Для USB-C нужен OTG"
+    },
+    {
+      "name": "YubiKey 5C NFC",
+      "port": "USB-C / NFC",
+      "kind": "5",
+      "note": "Мобильный ключ"
+    },
+    {
+      "name": "YubiKey 5Ci",
+      "port": "USB-C / Lightning",
+      "kind": "5",
+      "note": "Без NFC; Lightning зависит от приложения"
+    },
+    {
+      "name": "YubiKey 5C",
+      "port": "USB-C",
+      "kind": "5",
+      "note": "Без NFC"
+    },
+    {
+      "name": "Yubico Security Key NFC",
+      "port": "USB-A / NFC",
+      "kind": "f",
+      "note": "Только FIDO"
+    },
+    {
+      "name": "Yubico Security Key C NFC",
+      "port": "USB-C / NFC",
+      "kind": "f",
+      "note": "Только FIDO"
+    },
+    {
+      "name": "YubiKey Bio",
+      "port": "USB-A или USB-C",
+      "kind": "b",
+      "note": "FIDO Edition и Multi-protocol Edition различаются; без NFC"
+    }
+  ]
+}
