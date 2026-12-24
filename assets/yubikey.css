@@ -1,0 +1,17 @@
+.key-details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:14px 0}
+.key-details summary{cursor:pointer;font-weight:650}
+.key-details dt{font-weight:700;margin-top:10px}.key-details dd{margin-left:0;color:var(--muted)}
+#yubikey h3{margin:32px 0 10px}
+.key-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
+.key-field{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;flex:1 1 180px}
+.key-field input,.key-field select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px;max-width:100%;min-width:0}
+.key-table{border-collapse:collapse;width:100%;min-width:700px;font-size:14px}
+.key-table th,.key-table td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.key-table thead{background:var(--surface-2)}.key-table tbody th{min-width:135px}
+.dot.u{background:var(--surface-2);color:var(--muted)}
+.key-table .dot{white-space:nowrap}
+.key-links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.key-figures{display:flex;flex-wrap:wrap;gap:12px}.key-figures figure{flex:1 1 200px;margin:0;max-width:400px}.key-figures img{width:100%;height:auto;border-radius:8px}.key-figures figcaption{font-size:13px;color:var(--muted)}
+@media print{.top,footer,main>section:not(#yubikey),#yubikey button,#yubikey .key-controls,.key-links{display:none!important}#yubikey{padding:0;border:0}.matrix-wrap{overflow:visible}.key-table{min-width:0;font-size:8pt}.key-table th,.key-table td{padding:3px}.key-table tr{break-inside:avoid}#yubikey{color:#111;background:white}.key-details{break-inside:avoid}}
+
+.key-field{min-width:0}.key-field select,.key-field input{width:100%;box-sizing:border-box} .chk span{min-width:0;overflow-wrap:anywhere}
